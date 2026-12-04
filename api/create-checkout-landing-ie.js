@@ -1,10 +1,19 @@
 const Stripe = require("stripe");
 
-const EBOOK = {
-  name: "L'Intelligence émotionnelle au quotidien — Editions Dhabarry",
-  description: "Ebook (PDF mobile, PDF standard, EPUB) + workbook offert — livraison immédiate par email après paiement.",
-  unitAmount: 1990, // 19,90 € in cents
-  currency: "eur",
+const TIERS = {
+  solo: {
+    name: "L'Intelligence émotionnelle au quotidien — Editions Dhabarry",
+    description: "Ebook (PDF mobile, PDF standard, EPUB) — livraison immédiate par email après paiement.",
+    unitAmount: 1990, // 19,90 € in cents
+    currency: "eur",
+  },
+  duo: {
+    name: "L'Intelligence émotionnelle au quotidien + Workbook — Editions Dhabarry",
+    description:
+      "Ebook (PDF mobile, PDF standard, EPUB) + Workbook pratique 64 pages — livraison immédiate par email après paiement.",
+    unitAmount: 2490, // 24,90 € in cents
+    currency: "eur",
+  },
 };
 
 module.exports = async function handler(req, res) {
@@ -17,6 +26,18 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ error: "Paiement non configuré (STRIPE_SECRET_KEY manquante)." });
   }
 
+  let body = req.body;
+  if (typeof body === "string") {
+    try {
+      body = JSON.parse(body || "{}");
+    } catch (err) {
+      body = {};
+    }
+  }
+  const requestedTier = body && body.tier;
+  const tierKey = TIERS[requestedTier] ? requestedTier : "duo";
+  const tier = TIERS[tierKey];
+
   const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
   const siteUrl = process.env.SITE_URL || `https://${req.headers.host}`;
 
@@ -27,16 +48,17 @@ module.exports = async function handler(req, res) {
       line_items: [
         {
           price_data: {
-            currency: EBOOK.currency,
+            currency: tier.currency,
             product_data: {
-              name: EBOOK.name,
-              description: EBOOK.description,
+              name: tier.name,
+              description: tier.description,
             },
-            unit_amount: EBOOK.unitAmount,
+            unit_amount: tier.unitAmount,
           },
           quantity: 1,
         },
       ],
+      metadata: { tier: tierKey },
       success_url: `${siteUrl}/confirmation.html?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${siteUrl}/intelligence-emotionnelle.html`,
     });

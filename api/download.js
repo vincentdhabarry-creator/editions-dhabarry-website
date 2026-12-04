@@ -119,6 +119,11 @@ module.exports = async function handler(req, res) {
     return res.status(403).json({ error: "Cette commande n'est pas confirmée comme payée." });
   }
 
+  const tier = (session.metadata && session.metadata.tier) || "duo";
+  if (tier === "solo" && file === "workbook") {
+    return res.status(403).json({ error: "Le workbook ne fait pas partie de votre commande." });
+  }
+
   const buyerEmail = (session.customer_details && session.customer_details.email) || "acheteur";
   const stamp = `${buyerEmail} — commande ${session.id.slice(-8).toUpperCase()}`;
 

@@ -12,7 +12,7 @@ export default function middleware(request) {
     return;
   }
 
-  const expectedUser = process.env.LANDING_PREVIEW_USER || "dhabarry";
+  const expectedUser = process.env.LANDING_PREVIEW_USER || "ryva";
   const authHeader = request.headers.get("authorization");
 
   if (authHeader && authHeader.startsWith("Basic ")) {
@@ -31,6 +31,6 @@ export default function middleware(request) {
 
   return new Response("Authentification requise.", {
     status: 401,
-    headers: { "WWW-Authenticate": 'Basic realm="Editions Dhabarry — Aperçu privé"' },
+    headers: { "WWW-Authenticate": 'Basic realm="Ryva Éditions — Aperçu privé"' },
   });
 }

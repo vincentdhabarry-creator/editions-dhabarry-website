@@ -1,5 +1,5 @@
 {
-  "alias": ["editionsdhabarry.vercel.app"],
+  "alias": ["editionsdhabarry.vercel.app", "ryva.vercel.app"],
   "rewrites": [
     { "source": "/intelligence-emotionnelle", "destination": "/intelligence-emotionnelle.html" },
     { "source": "/(.*)", "destination": "/$1" }

@@ -47,15 +47,15 @@ async function sendEbookEmail(toEmail, sessionId, siteUrl, tier) {
     .join("\n");
 
   await resend.emails.send({
-    from: process.env.FROM_EMAIL || "Editions Dhabarry <onboarding@resend.dev>",
+    from: process.env.FROM_EMAIL || "Ryva Éditions <onboarding@resend.dev>",
     to: toEmail,
     subject: "Votre ebook — L'Intelligence Émotionnelle",
     html: `
-      <p>Merci pour votre achat auprès des Éditions Dhabarry !</p>
+      <p>Merci pour votre achat auprès de Ryva Éditions !</p>
       <p>Votre programme <strong>L'Intelligence Émotionnelle au quotidien</strong> vous attend, personnalisé à votre nom :</p>
       ${links}
       <p style="font-size:12px;color:#666;">Ces liens sont valables 72 heures. Passé ce délai, contactez-nous pour en recevoir de nouveaux.</p>
-      <p>Bonne lecture,<br/>Editions Dhabarry</p>
+      <p>Bonne lecture,<br/>Ryva Éditions</p>
     `,
   });
 }

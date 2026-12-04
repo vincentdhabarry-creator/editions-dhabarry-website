@@ -2,13 +2,13 @@ const Stripe = require("stripe");
 
 const TIERS = {
   solo: {
-    name: "L'Intelligence émotionnelle au quotidien — Editions Dhabarry",
+    name: "L'Intelligence émotionnelle au quotidien — Ryva Éditions",
     description: "Ebook (PDF mobile, PDF standard, EPUB) — livraison immédiate par email après paiement.",
     unitAmount: 1990, // 19,90 € in cents
     currency: "eur",
   },
   duo: {
-    name: "L'Intelligence émotionnelle au quotidien + Workbook — Editions Dhabarry",
+    name: "L'Intelligence émotionnelle au quotidien + Workbook — Ryva Éditions",
     description:
       "Ebook (PDF mobile, PDF standard, EPUB) + Workbook pratique 64 pages — livraison immédiate par email après paiement.",
     unitAmount: 2490, // 24,90 € in cents
